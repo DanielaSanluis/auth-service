@@ -10,11 +10,18 @@ system:
 
 spring:
   application:
-    name: servicio-autenticacion
+    name: auth-service      # nombre que usa el PDF
+  profiles:
+    active: dev
+  config:
+    import: "optional:configserver:"   # que importe del config-server
+  cloud:
+    config:
+      uri: http://localhost:8888      # URL de tu config-server
   datasource:
-    url: jdbc:mysql://localhost:3306/dwb
-    password: Hola$123., 
-    username: carlos 
+    url: jdbc:mysql://localhost:3306/dwb2026_1
+    password: Sanlui$1 
+    username: root 
   jpa:
     open-in-view: false
     show-sql: true
@@ -32,4 +39,8 @@ springdoc:
     packagesToScan: com.unam.dwb.auth.controller
     pathsToMatch: /**
 
-    
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+

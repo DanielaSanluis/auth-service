@@ -17,7 +17,7 @@ public class UsuarioJdbcRepository {
 	
 	
 	public Optional<Usuario> findByUsername(String username) {
-		String sql = "SELECT username, correo FROM dwb.usuario WHERE username = ?";
+		String sql = "SELECT username, correo FROM usuario WHERE username = ?";
 		
 		List<Usuario> resultadoQuery = jdbcTemplate.query(sql,
 				(rs, row) -> new Usuario(
@@ -30,7 +30,7 @@ public class UsuarioJdbcRepository {
 	}
 	
 	public Optional<Usuario> findByUsernameCredential(String username, String hashPass) {
-		String sql = "SELECT username, correo FROM dwb.usuario WHERE username = ? AND password = ?";
+		String sql = "SELECT username, correo FROM usuario WHERE username = ? AND password = ?";
 		
 		List<Usuario> resultadoQuery = jdbcTemplate.query(sql,
 				(rs, row) -> new Usuario(
@@ -43,7 +43,7 @@ public class UsuarioJdbcRepository {
 	}
 	
 	public Optional<Usuario> findByCorreoCredential(String correo, String hashPass) {
-		String sql = "SELECT username, correo FROM dwb.usuario WHERE correo = ? AND password = ?";
+		String sql = "SELECT username, correo FROM usuario WHERE correo = ? AND password = ?";
 		
 		List<Usuario> resultadoQuery = jdbcTemplate.query(sql,
 				(rs, row) -> new Usuario(
